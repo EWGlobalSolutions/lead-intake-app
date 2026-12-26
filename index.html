@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Home Services Lead Intake Assistant</title>
+  <style>
+    :root {
+      --bg: #f4f6f8;
+      --card: #ffffff;
+      --text: #18202c;
+      --muted: #5a6577;
+      --border: #dce2e8;
+      --accent: #0f4c81;
+      --accent-hover: #0b3961;
+      --high-bg: #fde8e8;
+      --high-text: #9b1c1c;
+      --med-bg: #fef3c7;
+      --med-text: #92400e;
+      --low-bg: #dcfce7;
+      --low-text: #166534;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 24px 16px;
+    }
+
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+    }
+
+    h1 {
+      margin: 0 0 6px;
+      font-size: 1.6rem;
+    }
+
+    .subtitle {
+      margin: 0 0 20px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    }
+
+    .card h2 {
+      margin: 0 0 14px;
+      font-size: 1.15rem;
+    }
+
+    .presets {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .preset-btn {
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: var(--text);
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    .preset-btn:hover {
+      background: #eef2f6;
+    }
+
+    label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    input,
+    textarea {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 0.95rem;
+      font-family: inherit;
+      margin-bottom: 14px;
+    }
+
+    textarea {
+      min-height: 110px;
+      resize: vertical;
+    }
+
+    .submit-btn {
+      width: 100%;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 12px 16px;
+      font-size: 0.98rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .submit-btn:hover {
+      background: var(--accent-hover);
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .badge.high {
+      background: var(--high-bg);
+      color: var(--high-text);
+    }
+
+    .badge.medium {
+      background: var(--med-bg);
+      color: var(--med-text);
+    }
+
+    .badge.low {
+      background: var(--low-bg);
+      color: var(--low-text);
+    }
+
+    .output-block {
+      margin-top: 12px;
+    }
+
+    .output-label {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .output-text {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+      font-size: 0.94rem;
+      line-height: 1.5;
+      white-space: pre-wrap;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Home Services Lead Intake Assistant</h1>
+    <p class="subtitle">Step 1 prototype — triage incoming leads and draft a fast customer reply.</p>
+
+    <div class="grid">
+      <section class="card">
+        <h2>Incoming Website Lead</h2>
+        <div class="presets">
+          <button type="button" class="preset-btn" id="presetLeak">Try Urgent Leak</button>
+          <button type="button" class="preset-btn" id="presetQuote">Try Roof Quote</button>
+        </div>
+
+        <form id="leadForm">
+          <label for="name">Homeowner Name</label>
+          <input id="name" name="name" type="text" placeholder="Jordan Taylor" required />
+
+          <label for="phone">Phone Number</label>
+          <input id="phone" name="phone" type="tel" placeholder="(555) 234-5678" required />
+
+          <label for="message">Issue / Message</label>
+          <textarea id="message" name="message" placeholder="Describe the roof or HVAC issue..." required></textarea>
+
+          <button type="submit" class="submit-btn">Analyze Lead &amp; Draft Reply</button>
+        </form>
+      </section>
+
+      <section class="card" aria-live="polite">
+        <h2>Instant Contractor Output</h2>
+        <span id="urgencyBadge" class="badge low">Low Urgency</span>
+
+        <div class="output-block">
+          <div class="output-label">Exec Summary</div>
+          <div id="execSummary" class="output-text">
+            Submit a lead on the left to generate a 1-sentence summary and urgency level.
+          </div>
+        </div>
+
+        <div class="output-block">
+          <div class="output-label">Draft Reply</div>
+          <div id="draftReply" class="output-text">
+            Your 3-sentence customer email draft will appear here.
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    const form = document.getElementById("leadForm");
+    const nameInput = document.getElementById("name");
+    const phoneInput = document.getElementById("phone");
+    const messageInput = document.getElementById("message");
+    const badgeEl = document.getElementById("urgencyBadge");
+    const execEl = document.getElementById("execSummary");
+    const replyEl = document.getElementById("draftReply");
+
+    const highKeywords = ["leak", "leaking", "dripping", "flood", "asap", "emergency", "water coming in", "active"];
+    const mediumKeywords = ["quote", "estimate", "repair", "missing shingle", "inspection", "soon"];
+
+    function triageLead(message) {
+      const lower = message.toLowerCase();
+      if (highKeywords.some((word) => lower.includes(word))) {
+        return "High";
+      }
+      if (mediumKeywords.some((word) => lower.includes(word))) {
+        return "Medium";
+      }
+      return "Low";
+    }
+
+    function analyzeLead(event) {
+      event.preventDefault();
+
+      const name = nameInput.value.trim() || "there";
+      const phone = phoneInput.value.trim() || "your number";
+      const message = messageInput.value.trim();
+      const urgency = triageLead(message);
+
+      badgeEl.className = `badge ${urgency.toLowerCase()}`;
+      badgeEl.textContent = `${urgency} Urgency`;
+
+      const problemSnippet = message.length > 90 ? `${message.slice(0, 87)}...` : message;
+      execEl.textContent = `${urgency} urgency: ${name} (${phone}) reported "${problemSnippet}".`;
+
+      replyEl.textContent =
+        `Hi ${name}, we know how stressful roofing and property issues can be and truly appreciate you reaching out. ` +
+        `We have received your message regarding your request and logged it with our team. ` +
+        `Our dispatch coordinator will call you at ${phone} within 15 minutes, and you can also lock in an inspection time here: https://example.com/book.`;
+    }
+
+    document.getElementById("presetLeak").addEventListener("click", () => {
+      nameInput.value = "Alex Rivera";
+      phoneInput.value = "(555) 819-4410";
+      messageInput.value = "Active leak dripping from the ceiling above the hallway ASAP after last night's rain.";
+    });
+
+    document.getElementById("presetQuote").addEventListener("click", () => {
+      nameInput.value = "Sam Patel";
+      phoneInput.value = "(555) 402-9912";
+      messageInput.value = "Looking for a full roof replacement quote and inspection before spring.";
+    });
+
+    form.addEventListener("submit", analyzeLead);
+  </script>
+</body>
+</html>
